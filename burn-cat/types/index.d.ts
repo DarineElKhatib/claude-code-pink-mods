@@ -10,6 +10,6 @@ export type Usage = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'burn-cat': { usage: Usage }
+    'burn-cat': { usage: Usage; frame: number }
   }
 }

@@ -1,17 +1,25 @@
 # burn-cat
 
-A cute cat above the prompt whose mood follows the burn meter, with the session's usage beside it.
+A cute cat above the prompt that plays with its ball of yarn, whose mood follows the burn meter, with the session's usage beside it.
 
 ```
-    /\_____/\              /\_____/\              /\_____/\  !
-   /  ^   ^  \            /  o   o  \            /  O   O  \
-  ( ==  ω  == )          ( ==  -  == )          ( ==  o  == )
-   )    ♡    (            )         (            )         (
-  (           )          (           )          (           )
- ( (  )   (  ) )        ( (  )   (  ) )        ( (  )   (  ) )
-(__(__)___(__)__)      (__(__)___(__)__)      (__(__)___(__)__)
-     happy                  neutral                 scared
-     < 25%                  25–50%                  > 50%
+    /\_____/\                  /\_____/\                  /\_____/\  !
+   /  ^   ^  \                /  o   o  \                /  O   O  \
+  ( ==  ω  == )              ( ==  -  == )              ( ==  o  == )
+   )    ♡    (                )         (                )         (
+  (           )              (           )              (           )
+ ( (  )   (  ) )            ( (  )   (  ) )            ( (  )   (  ) )
+(__(__)___(__)__)(@)       (__(__)___(__)__)(@)       (__(__)___(__)__)(@)
+     happy                      neutral                     scared
+     < 25%                      25–50%                      > 50%
+```
+
+In every mood it bats the ball: paw up, swat, the ball rolls off and back.
+
+```
+  (           )_          (           )               (           )
+ ( (  )   (  ) )_)       ( (  )   (  ) )\            ( (  )   (  ) )
+(__(__)___(__)__)(@)    (__(__)___(__)__) ~ (@)    (__(__)___(__)__)  (@)
 ```
 
 Beside the cat, one line per figure that has a reading:
@@ -31,7 +39,7 @@ The meter is filled the way [burn-meter-pink](../burn-meter-pink) fills its bar:
 
 The cat reads only the session's usage numbers, which Claude Code reports to the mod. It never reads your files, your environment variables or your credentials, never runs a process, and never sends anything off your machine.
 
-- `session.start`: reads the session's current usage once, so a resumed session starts with the right mood.
+- `session.start`: reads the session's current usage once, so a resumed session starts with the right mood, and starts the timer that moves the cat and its ball about three times a second.
 - `session.measure`: updates the cat after each turn and whenever a rate-limit window moves.
 - `ui.render`: draws the cat and the usage figures in a row above the prompt.
 

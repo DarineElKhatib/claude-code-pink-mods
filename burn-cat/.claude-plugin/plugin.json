@@ -1,7 +1,7 @@
 {
   "name": "burn-cat",
-  "version": "0.1.1",
-  "description": "A cute cat above the prompt that is happy while the burn meter is under 25%, neutral to 50% and scared past it",
+  "version": "0.1.2",
+  "description": "A cute cat above the prompt that plays with its ball of yarn and is happy while the burn meter is under 25%, neutral to 50% and scared past it",
   "types": "./types/index.d.ts",
   "license": "MIT",
   "author": {
