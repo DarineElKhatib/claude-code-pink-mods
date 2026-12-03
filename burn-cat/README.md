@@ -1,6 +1,6 @@
 # burn-cat
 
-A cute cat above the prompt that plays with its ball of yarn, whose mood follows the burn meter, with the session's usage beside it.
+A cute cat above the prompt that plays with its ball of yarn when Claude has been idle for a while, whose mood follows the burn meter, with the session's usage beside it.
 
 ```
     /\_____/\                  /\_____/\                  /\_____/\  !
@@ -14,7 +14,7 @@ A cute cat above the prompt that plays with its ball of yarn, whose mood follows
      < 25%                      25–50%                      > 50%
 ```
 
-In every mood it bats the ball: paw up, swat, the ball rolls off and back.
+It sits still while Claude works. Once 20 minutes pass with no turn, it bats the ball in every mood: paw up, swat, the ball rolls off and back. The next turn sits it still again, and the 20 minutes count afresh from that turn's end.
 
 ```
   (           )_          (           )               (           )
@@ -39,7 +39,8 @@ The meter is filled the way [burn-meter-pink](../burn-meter-pink) fills its bar:
 
 The cat reads only the session's usage numbers, which Claude Code reports to the mod. It never reads your files, your environment variables or your credentials, never runs a process, and never sends anything off your machine.
 
-- `session.start`: reads the session's current usage once, so a resumed session starts with the right mood, and starts the timer that moves the cat and its ball about three times a second.
+- `session.start`: reads the session's current usage once, so a resumed session starts with the right mood, and starts the 20-minute wait after which the cat plays, its ball moving about three times a second.
+- `turn.start`, `turn.complete`: sit the cat still while a turn of the main conversation runs, and start the 20-minute wait again when it ends.
 - `session.measure`: updates the cat after each turn and whenever a rate-limit window moves.
 - `ui.render`: draws the cat and the usage figures in a row above the prompt.
 
