@@ -5,12 +5,17 @@ import type { Usage } from '../types'
 import { cat, meterLevel, toUsage, usageLines } from './cat'
 
 const usage = atom({ plugin: 'burn-cat', key: 'usage' } as const, { rateLimits: [], context: -1, usd: 0 } as Usage)
+const frame = atom({ plugin: 'burn-cat', key: 'frame' } as const, 0)
+
+let play: { cancel: () => void } | null = null
 
 // pink-and-cute's pink.
 const PINK = '#ff8fc7'
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
+    // Writing the frame redraws only the cat, which reads it.
+    play ??= $.clock.every(350, () => void update($, frame, f => f + 1))
     // A reload or resume starts with the session's current reading, not a happy 0.
     void $.session
       .usage()
@@ -27,11 +32,11 @@ export const register: Register = on => {
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
     const { Box, Text } = $.ui.resolve(e)
-    const u = await read($, usage)
+    const [u, f] = await Promise.all([read($, usage), read($, frame)])
     return (
       <Box gap={3} alignItems="center">
         <Box flexDirection="column">
-          {cat(meterLevel(u)).map((row, i) => (
+          {cat(meterLevel(u), f).map((row, i) => (
             <Text key={`cat-${i}`} color={PINK} bold>{row}</Text>
           ))}
         </Box>

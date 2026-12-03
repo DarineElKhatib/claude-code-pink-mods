@@ -25,13 +25,22 @@ export const usageLines = (u: Usage): (readonly [string, string])[] => [
   ['cost', `$${u.usd.toFixed(2)}`],
 ]
 
-const BODY = ['  (           )  ', ' ( (  )   (  ) ) ', '(__(__)___(__)__)'] as const
-
-const CATS = [
-  ['    /\\_____/\\    ', '   /  ^   ^  \\   ', '  ( ==  ω  == )  ', '   )    ♡    (   ', ...BODY], // happy
-  ['    /\\_____/\\    ', '   /  o   o  \\   ', '  ( ==  -  == )  ', '   )         (   ', ...BODY], // neutral
-  ['    /\\_____/\\  ! ', '   /  O   O  \\   ', '  ( ==  o  == )  ', '   )         (   ', ...BODY], // scared
+// The cat bats its ball of yarn: ball at the paws, paw up, swat, ball rolls back.
+const PLAY = [
+  ['  (           )        ', ' ( (  )   (  ) )       ', '(__(__)___(__)__)(@)   '],
+  ['  (           )_       ', ' ( (  )   (  ) )_)     ', '(__(__)___(__)__)(@)   '],
+  ['  (           )        ', ' ( (  )   (  ) )\\      ', '(__(__)___(__)__) ~ (@)'],
+  ['  (           )        ', ' ( (  )   (  ) )       ', '(__(__)___(__)__)  (@) '],
 ] as const
 
-/** Seven rows of cat, 17 wide: happy under 25%, neutral from 25% to 50%, scared past 50%. */
-export const cat = (level: number) => CATS[level < 0.25 ? 0 : level <= 0.5 ? 1 : 2]
+const HEADS = [
+  ['    /\\_____/\\          ', '   /  ^   ^  \\         ', '  ( ==  ω  == )        ', '   )    ♡    (         '], // happy
+  ['    /\\_____/\\          ', '   /  o   o  \\         ', '  ( ==  -  == )        ', '   )         (         '], // neutral
+  ['    /\\_____/\\  !       ', '   /  O   O  \\         ', '  ( ==  o  == )        ', '   )         (         '], // scared
+] as const
+
+/** Seven rows of cat and its ball, 23 wide: happy under 25%, neutral from 25% to 50%, scared past 50%; `frame` steps the play. */
+export const cat = (level: number, frame = 0) => [
+  ...HEADS[level < 0.25 ? 0 : level <= 0.5 ? 1 : 2],
+  ...PLAY[frame % PLAY.length]!,
+]

@@ -12,10 +12,18 @@ describe('burn-cat', () => {
     expect(cat(0.5)[1]).toContain('o   o')
     expect(cat(0.51)[1]).toContain('O   O')
     expect(cat(1)[1]).toContain('O   O')
+  })
+
+  test('the cat plays with its ball, every frame the same size', async () => {
     for (const l of [0, 0.3, 0.9]) {
-      expect(cat(l).length).toBe(7)
-      expect(cat(l).every(row => row.length === 17)).toBe(true)
+      for (let f = 0; f < 8; f++) {
+        expect(cat(l, f).length).toBe(7)
+        expect(cat(l, f).every(row => row.length === 23)).toBe(true)
+        expect(cat(l, f)[6]).toContain('(@)')
+      }
     }
+    expect(cat(0, 4)).toEqual(cat(0, 0))
+    expect(cat(0, 2)[5]).toContain('\\')
   })
 
   test('the level is the 5-hour window, else the spend', async () => {
