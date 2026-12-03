@@ -1,0 +1,45 @@
+# burn-cat
+
+A cute cat above the prompt whose mood follows the burn meter.
+
+```
+    /\_____/\              /\_____/\              /\_____/\  !
+   /  ^   ^  \            /  o   o  \            /  O   O  \
+  ( ==  ω  == )          ( ==  -  == )          ( ==  o  == )
+   )    ♡    (            )         (            )         (
+  (           )          (           )          (           )
+ ( (  )   (  ) )        ( (  )   (  ) )        ( (  )   (  ) )
+(__(__)___(__)__)      (__(__)___(__)__)      (__(__)___(__)__)
+     happy                  neutral                 scared
+     < 25%                  25–50%                  > 50%
+```
+
+The meter is filled the way [burn-meter-pink](../burn-meter-pink) fills its bar: on a subscription, how much of the 5-hour window you have used; without one, the session's spend, log-scaled so $100 is full. burn-cat works this out on its own, so it runs with or without burn-meter-pink installed. `/burn demo` only animates burn-meter-pink's own band and does not move the cat.
+
+## What the hooks do
+
+The cat reads only the session's usage numbers, which Claude Code reports to the mod. It never reads your files, your environment variables or your credentials, never runs a process, and never sends anything off your machine.
+
+- `session.start`: reads the session's current usage once, so a resumed session starts with the right mood.
+- `session.measure`: updates the cat after each turn and whenever a rate-limit window moves.
+- `ui.render`: draws the cat in a row above the prompt.
+
+It stores nothing between sessions.
+
+## Install
+
+In a Claude Code session:
+
+```
+/plugin install burn-cat --marketplace DarineElKhatib/claude-code-pink-mods
+```
+
+Or load this folder for one session: `claude --plugin-dir ./burn-cat`
+
+## What it reaches
+
+| Mod | Network | Runs processes | Files | Calls a model | Sends data anywhere |
+| --- | --- | --- | --- | --- | --- |
+| burn-cat | No | No | No | No | No |
+
+Run `claude plugin validate ./burn-cat` to list every event it hooks and every call it makes. MIT licensed.
