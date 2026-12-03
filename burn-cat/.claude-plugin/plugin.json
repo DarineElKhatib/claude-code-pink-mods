@@ -1,6 +1,6 @@
 {
   "name": "burn-cat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A cute cat above the prompt that is happy while the burn meter is under 25%, neutral to 50% and scared past it",
   "types": "./types/index.d.ts",
   "license": "MIT",

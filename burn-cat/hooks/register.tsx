@@ -1,9 +1,10 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-import { cat, meterLevel } from './cat'
+import type { Usage } from '../types'
+import { cat, meterLevel, toUsage, usageLines } from './cat'
 
-const level = atom({ plugin: 'burn-cat', key: 'level' } as const, 0)
+const usage = atom({ plugin: 'burn-cat', key: 'usage' } as const, { rateLimits: [], context: -1, usd: 0 } as Usage)
 
 // pink-and-cute's pink.
 const PINK = '#ff8fc7'
@@ -13,25 +14,35 @@ export const register: Register = on => {
     // A reload or resume starts with the session's current reading, not a happy 0.
     void $.session
       .usage()
-      .then(u => update($, level, () => meterLevel(u.rateLimits, u.cost?.usd ?? 0)))
+      .then(u => update($, usage, () => toUsage(u)))
       .catch(() => undefined)
     return next(e)
   })
 
   on('session.measure', async ($, e, next) => {
-    await update($, level, () => meterLevel(e.rateLimits, e.cost?.usd ?? 0))
+    await update($, usage, () => toUsage(e))
     return next(e)
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
     const { Box, Text } = $.ui.resolve(e)
-    const rows = cat(await read($, level))
+    const u = await read($, usage)
     return (
-      <Box flexDirection="column">
-        {rows.map((row, i) => (
-          <Text key={`cat-${i}`} color={PINK} bold>{row}</Text>
-        ))}
+      <Box gap={3} alignItems="center">
+        <Box flexDirection="column">
+          {cat(meterLevel(u)).map((row, i) => (
+            <Text key={`cat-${i}`} color={PINK} bold>{row}</Text>
+          ))}
+        </Box>
+        <Box flexDirection="column">
+          {usageLines(u).map(([label, value]) => (
+            <Text key={label}>
+              <Text dimColor>{label.padEnd(9)}</Text>
+              <Text color={PINK} bold>{value}</Text>
+            </Text>
+          ))}
+        </Box>
       </Box>
     )
   })

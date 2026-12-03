@@ -1,6 +1,6 @@
 # burn-cat
 
-A cute cat above the prompt whose mood follows the burn meter.
+A cute cat above the prompt whose mood follows the burn meter, with the session's usage beside it.
 
 ```
     /\_____/\              /\_____/\              /\_____/\  !
@@ -14,6 +14,17 @@ A cute cat above the prompt whose mood follows the burn meter.
      < 25%                  25–50%                  > 50%
 ```
 
+Beside the cat, one line per figure that has a reading:
+
+```
+5h       42%
+week     10%
+context  23%
+cost     $1.23
+```
+
+`5h` and `week` are the subscription's rate-limit windows (a Claude gateway's spend limit shows as `spend`), `context` is how full the context window is, and `cost` is the session's spend. Off a subscription only `context` and `cost` show.
+
 The meter is filled the way [burn-meter-pink](../burn-meter-pink) fills its bar: on a subscription, how much of the 5-hour window you have used; without one, the session's spend, log-scaled so $100 is full. burn-cat works this out on its own, so it runs with or without burn-meter-pink installed. `/burn demo` only animates burn-meter-pink's own band and does not move the cat.
 
 ## What the hooks do
@@ -22,7 +33,7 @@ The cat reads only the session's usage numbers, which Claude Code reports to the
 
 - `session.start`: reads the session's current usage once, so a resumed session starts with the right mood.
 - `session.measure`: updates the cat after each turn and whenever a rate-limit window moves.
-- `ui.render`: draws the cat in a row above the prompt.
+- `ui.render`: draws the cat and the usage figures in a row above the prompt.
 
 It stores nothing between sessions.
 
