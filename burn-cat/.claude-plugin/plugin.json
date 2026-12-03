@@ -1,0 +1,13 @@
+{
+  "name": "burn-cat",
+  "version": "0.1.0",
+  "description": "A cute cat above the prompt that is happy while the burn meter is under 25%, neutral to 50% and scared past it",
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "author": {
+    "name": "DarineElKhatib"
+  },
+  "homepage": "https://github.com/DarineElKhatib/claude-code-pink-mods/tree/main/burn-cat",
+  "repository": "https://github.com/DarineElKhatib/claude-code-pink-mods",
+  "displayName": "Burn Cat"
+}
