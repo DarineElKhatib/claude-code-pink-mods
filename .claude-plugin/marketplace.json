@@ -4,7 +4,6 @@
   "plugins": [
     { "name": "pink-and-cute", "source": "./pink-and-cute" },
     { "name": "burn-meter-pink", "source": "./burn-meter-pink" },
-    { "name": "burn-cat", "source": "./burn-cat" },
-    { "name": "clickup-timer", "source": "./clickup-timer" }
+    { "name": "burn-cat", "source": "./burn-cat" }
   ]
 }
